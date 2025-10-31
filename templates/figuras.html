@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block contenido %}
+{% import "_macros.html" as macros %}
+ 
+<h1>Figuras Geométricas</h1>
+<div class="container">
+   <div class="row">
+      <div class="col">
+         <form action="/figuras" method="post">
+
+            <div>
+                <h3>Cálculos de Área</h3>
+                <h6>Rectángulo = Base x Altura</h6>
+                <h6>Triángulo = Base x Altura / 2</h6>
+                <h6>Círculo = pi x Radio²</h6>
+                <h6>Pentágono = Perímetro x Apotema / 2</h6>
+            </div>            
+            <div class="mb-3 d-flex gap-3 flex-wrap">
+               {{ macros.radioboton('figura', 'rectangulo') }}
+               {{ macros.radioboton('figura', 'triangulo') }}
+               {{ macros.radioboton('figura', 'circulo') }}
+               {{ macros.radioboton('figura', 'pentagono') }}
+            </div>
+            <div class="mb-3 d-flex gap-3 flex-wrap">
+               {{ macros.campo1('base','Base','number') }}
+               {{ macros.campo1('altura','Altura o Apotema','number') }}
+               {{ macros.campo1('radio','Radio','number') }}
+               {{ macros.campo1('lado','Lado','number') }}
+            </div>
+            
+            <button type="submit" class="btn btn-primary mt-3">Calcular área</button>
+         </form>
+      </div>
+   </div>
+</div>
+ 
+<div class="alert alert-success mt-4">
+   {% if area %}
+   <h3>El área del {{ figura | capitalize }} es: {{ area }}</h3>
+   {% endif %}
+</div>
+ 
+ 
+{% endblock %}
